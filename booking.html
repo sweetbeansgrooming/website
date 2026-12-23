@@ -254,14 +254,17 @@
     }
     function data(e) { return (e && e.detail && e.detail.data) || {}; }
 
+    // The completed-booking event's title holds the client's name, so report the service chosen instead, never that title.
+    var chosen = service;
     on("eventTypeSelected", function (e) {
       var t = data(e).eventType;
+      chosen = (t && t.title) || chosen;
       track('booking_service_selected', t && t.title);
     });
     on("bookerViewed", function (e) { track('booking_calendar_viewed', data(e).eventSlug); });
     on("linkFailed", function (e) { track('booking_calendar_failed', String(data(e).code || 'unknown')); });
     // bookingSuccessfulV2 replaces bookingSuccessful; listen to both, count the booking once.
-    on("bookingSuccessfulV2", function (e) { track('booking_completed', data(e).title); });
+    on("bookingSuccessfulV2", function (e) { track('booking_completed', chosen); });
     on("bookingSuccessful", function (e) {
       var t = data(e).eventType;
       track('booking_completed', t && t.title);
