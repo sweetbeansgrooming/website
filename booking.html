@@ -10,7 +10,18 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'G-MSZGER5S0D');
+  // Analytics gets only the known, harmless parts of this address: never a name, email or phone that a link put in it.
+  (function () {
+    var keep = new URLSearchParams(), q = new URLSearchParams(location.search);
+    ['service', 'c', 'utm_source', 'utm_medium', 'utm_campaign', 'gclid'].forEach(function (k) {
+      if (/^[A-Za-z0-9_.-]{1,100}$/.test(q.get(k) || '')) keep.set(k, q.get(k));
+    });
+    var query = keep.toString();
+    gtag('config', 'G-MSZGER5S0D', {
+      page_location: location.origin + location.pathname + (query ? '?' + query : ''),
+      page_referrer: document.referrer.split('?')[0]
+    });
+  })();
 </script>
 <title>Book an Appointment | Sweet Beans Grooming</title>
 <meta name="description" content="Book your dog's next grooming appointment online. Choose a service, pick a time, and reserve your visit at Sweet Beans Grooming in Seattle.">
@@ -255,7 +266,7 @@
     function data(e) { return (e && e.detail && e.detail.data) || {}; }
 
     // The completed-booking event's title holds the client's name, so report the service chosen instead, never that title.
-    var chosen = service;
+    var chosen = /^[a-z0-9-]{1,60}$/.test(service || '') ? service : null;
     on("eventTypeSelected", function (e) {
       var t = data(e).eventType;
       chosen = (t && t.title) || chosen;
