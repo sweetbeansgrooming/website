@@ -114,6 +114,7 @@
       <a href="gift-cards.html">Gift Cards</a>
       <a href="about.html">About</a>
       <a href="faq.html">FAQ</a>
+      <a href="referrals.html">Refer a Friend</a>
     </nav>
     <div class="nav-cta">
       <a href="booking.html" class="btn btn-primary btn-sm">Reserve a Visit</a>
@@ -137,6 +138,7 @@
     <a href="gift-cards.html">Gift Cards</a>
     <a href="about.html">About</a>
     <a href="faq.html">FAQ</a>
+    <a href="referrals.html">Refer a Friend</a>
   </nav>
   <div class="mobile-divider"></div>
   <div class="mobile-contact">
@@ -168,6 +170,7 @@
     <p class="map-note">Calendar not loading? <a href="https://cal.com/sweet-beans-booking/">Book directly on Cal.com</a> or call <a href="tel:+12066591768">(206) 659-1768</a>.</p>
     <div class="bk-notes">
       <p id="private-hours"><strong>Want the salon to yourself?</strong> Private one-on-one, when available: Sunday and Monday all day, Thursday to Saturday from 4 PM. At other times the salon may be shared. The calendar does not label private times, so check the day and start time.</p>
+      <p id="referral-text"><strong>Referred by a friend?</strong> Enter their phone number as your referral code while you book. <a href="referrals.html" style="text-decoration:underline;">How it works</a></p>
     </div>
   </div>
 </section>
@@ -235,6 +238,7 @@
         <li><a href="gift-cards.html">Gift Cards</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="faq.html">FAQ</a></li>
+        <li><a href="referrals.html">Refer a Friend</a></li>
         <li><a href="agreement.html">Policies</a></li>
         <li><a href="privacy.html">Privacy</a></li>
       </ul>
@@ -279,8 +283,12 @@
     try { ref = ref || sessionStorage.getItem("sb_ref") || ""; } catch (e) {}
     if (/^[A-Z0-9]{8}$/.test(ref)) {
       config["metadata[referralCode]"] = ref;
+      var refText = document.getElementById("referral-text");
+      if (refText) refText.hidden = true;
+      var card = document.querySelector(".booking-card");
+      if (card) card.insertAdjacentHTML("afterend", '<p id="referral-note" style="max-width:640px;margin:18px auto 0;padding:14px 18px;border:1px solid #C9A646;border-radius:10px;background:#F1EAD9;color:#111;text-align:center;"><strong>A friend sent you.</strong> New dog at Sweet Beans? Get $15 off the first Bath &amp; Brush or Full Groom. <a href="referrals.html" style="text-decoration:underline;">How it works</a></p>');
       document.querySelectorAll('main a[href^="https://cal.com/"]').forEach(function (a) {
-        a.href += "?metadata[referralCode]=" + ref;
+        a.href += (a.href.indexOf("?") < 0 ? "?" : "&") + "metadata[referralCode]=" + ref;
       });
     }
 
