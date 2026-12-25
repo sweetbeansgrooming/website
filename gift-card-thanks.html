@@ -26,6 +26,13 @@
 @media (prefers-reduced-motion: reduce) { .gift-tile, .gift-tile:hover { transition: none; transform: none; } }
 </style>
 <script>if (location.search) history.replaceState(null, "", location.pathname);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MSZGER5S0D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MSZGER5S0D', { page_location: location.origin + location.pathname, page_referrer: '' });
+</script>
 <style>
 .gc { max-width: 620px; }
 .gc fieldset { border: 0; margin: 0 0 22px; padding: 0; }
@@ -136,6 +143,7 @@
   var name = "";
   try { name = sessionStorage.getItem("sb_gift_to") || ""; sessionStorage.removeItem("sb_gift_to"); } catch (e) {}
   if (name) document.getElementById("gc-to").textContent = name;
+  window.sbFromCheckout = !!name;   // this tab went to pay; not proof of payment
   if (window.SBG_PREVIEW) document.getElementById("gc-preview").hidden = false;
 })();
 </script>
@@ -177,5 +185,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script>if (window.sbFromCheckout && typeof gtag === "function") gtag("event", "gift_checkout_return");</script>
 </body>
 </html>

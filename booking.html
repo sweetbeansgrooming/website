@@ -13,7 +13,7 @@
   // Analytics gets only the known, harmless parts of this address: never a name, email or phone that a link put in it.
   (function () {
     var keep = new URLSearchParams(), q = new URLSearchParams(location.search);
-    ['service', 'c', 'utm_source', 'utm_medium', 'utm_campaign', 'gclid'].forEach(function (k) {
+    ['service', 'c', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid'].forEach(function (k) {
       if (/^[A-Za-z0-9_.-]{1,100}$/.test(q.get(k) || '')) keep.set(k, q.get(k));
     });
     var query = keep.toString();
@@ -254,7 +254,7 @@
     var tag = new URLSearchParams(location.search).get("c") || "";
     try { tag = tag || sessionStorage.getItem("sb_campaign") || ""; } catch (e) {}
     var card = document.querySelector(".booking-card");
-    if (tag !== "new-year-2027" || !card || new Date() >= new Date("2027-03-01T00:00:00-08:00")) return;
+    if (!/^new-year-2027(-test)?$/.test(tag) || !card || new Date() >= new Date("2027-03-01T00:00:00-08:00")) return;
     card.insertAdjacentHTML("beforebegin", '<p id="offer-note" style="max-width:640px;margin:0 auto 18px;padding:14px 18px;border:1px solid #C9A646;border-radius:10px;background:#F1EAD9;color:#111;text-align:center;"><strong>New Year offer for existing clients:</strong> 20% off one Bath &amp; Brush or Full Groom dated January 1 to February 28, 2027. We apply it when you pay. <a href="new-year-offer.html" style="text-decoration:underline;">Full terms</a></p>');
   })();
 </script>
@@ -289,6 +289,16 @@
       if (card) card.insertAdjacentHTML("afterend", '<p id="referral-note" style="max-width:640px;margin:18px auto 0;padding:14px 18px;border:1px solid #C9A646;border-radius:10px;background:#F1EAD9;color:#111;text-align:center;"><strong>A friend sent you.</strong> New dog at Sweet Beans? Get $15 off the first Bath &amp; Brush or Full Groom. <a href="referrals.html" style="text-decoration:underline;">How it works</a></p>');
       document.querySelectorAll('main a[href^="https://cal.com/"]').forEach(function (a) {
         a.href += (a.href.indexOf("?") < 0 ? "?" : "&") + "metadata[referralCode]=" + ref;
+      });
+    }
+
+    // Which email or post brought the visit (?c=name) is saved with the booking.
+    var tag = params.get("c") || "";
+    try { tag = tag || sessionStorage.getItem("sb_campaign") || ""; } catch (e) {}
+    if (/^[a-z0-9-]{1,40}$/.test(tag)) {
+      config["metadata[campaign]"] = tag;
+      document.querySelectorAll('main a[href^="https://cal.com/"]').forEach(function (a) {
+        a.href += (a.href.indexOf("?") < 0 ? "?" : "&") + "metadata[campaign]=" + tag;
       });
     }
 

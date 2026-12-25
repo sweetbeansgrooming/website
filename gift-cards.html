@@ -369,6 +369,9 @@
     body.amount_cents = amount() * 100;
     requestId = requestId || crypto.randomUUID();
     body.request_id = requestId;
+    var tag = new URLSearchParams(location.search).get("c") || "";
+    try { tag = tag || sessionStorage.getItem("sb_campaign") || ""; } catch (e) {}
+    if (/^[a-z0-9-]{1,40}$/.test(tag)) body.campaign = tag;
     try { sessionStorage.setItem("sb_gift_to", body.recipient_name); } catch (e) {}
     if (window.SBG_PREVIEW) { window.location.assign("gift-card-thanks.html"); return; }   // set only by the private preview
     if (!ENDPOINT) return fallback();
