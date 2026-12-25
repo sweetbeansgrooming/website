@@ -31,7 +31,7 @@ try {
   if (/^[a-z0-9-]{1,40}$/.test(fromUrl || '')) sessionStorage.setItem('sb_campaign', fromUrl);
   const tag = sessionStorage.getItem('sb_campaign');
   if (tag && typeof gtag === 'function') {
-    gtag('set', { campaign_tag: tag });
+    gtag('config', 'G-MSZGER5S0D', { update: true, campaign_tag: tag });   // 'set' is not sent with events
     if (fromUrl === tag) gtag('event', 'campaign_visit', { campaign_tag: tag });
   }
 } catch (e) { /* storage blocked: the visit still works, it is just not attributed */ }
