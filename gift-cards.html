@@ -13,14 +13,14 @@
   gtag('config', 'G-MSZGER5S0D');
 </script>
 <title>Gift Cards | Sweet Beans Grooming</title>
-<meta name="description" content="Give a Sweet Beans Grooming gift card, delivered by email or text through Square. Gift cards never expire and have no fees.">
+<meta name="description" content="Give a Sweet Beans Grooming gift card, delivered by email through Square. Gift cards never expire and have no fees.">
 <meta name="theme-color" content="#0E0C09">
 <meta name="geo.region" content="US-WA">
 <meta name="geo.placename" content="Seattle">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Gift Cards | Sweet Beans Grooming">
-<meta property="og:description" content="Give a Sweet Beans Grooming gift card, delivered by email or text through Square. Gift cards never expire and have no fees.">
+<meta property="og:description" content="Give a Sweet Beans Grooming gift card, delivered by email through Square. Gift cards never expire and have no fees.">
 <meta property="og:image" content="https://www.sweetbeansgrooming.com/images/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -160,7 +160,7 @@
       <div>
         <div class="eyebrow">Gift Cards</div>
         <h1>A calm groom, <em>as a gift.</em></h1>
-        <p class="lede">For the dog person who has everything, including a dog due for a bath. Choose an amount and say who it is for. You pay on Square's secure page, and the card arrives by email or text.</p>
+        <p class="lede">For the dog person who has everything, including a dog due for a bath. Choose an amount and say who it is for. You pay on Square's secure page, and the card arrives by email.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#buy">Make a gift card</a>
           <a class="link-cta" href="#terms">Read the terms</a>
@@ -235,8 +235,8 @@
       <h2>How it works</h2>
     </div>
     <div class="gc-steps">
-      <div class="fade-up"><h3>Choose</h3><p>Pick any amount from $5 to $500. It does not have to match a particular service.</p></div>
-      <div class="fade-up"><h3>Send</h3><p>The card arrives by email or text, ready to forward or print.</p></div>
+      <div class="fade-up"><h3>Choose</h3><p>Pick any amount you like. It does not have to match a particular service.</p></div>
+      <div class="fade-up"><h3>Send</h3><p>The card arrives by email, ready to forward or print.</p></div>
       <div class="fade-up"><h3>Groom</h3><p>They book a visit as usual, with nothing to enter online. At the studio they show the card, printed or on a phone, when they pay.</p></div>
     </div>
   </div>
@@ -252,7 +252,7 @@
       <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><ellipse cx="4.6" cy="11" rx="2.2" ry="2.8"/><ellipse cx="9" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="15" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="19.4" cy="11" rx="2.2" ry="2.8"/></svg> Any money left after a visit stays on the card for next time.</li>
       <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><ellipse cx="4.6" cy="11" rx="2.2" ry="2.8"/><ellipse cx="9" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="15" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="19.4" cy="11" rx="2.2" ry="2.8"/></svg> If less than $5 is left, you can ask for it in cash.</li>
       <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><ellipse cx="4.6" cy="11" rx="2.2" ry="2.8"/><ellipse cx="9" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="15" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="19.4" cy="11" rx="2.2" ry="2.8"/></svg> A gift card pays for services. It does not book a time, so please reserve your visit.</li>
-      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><ellipse cx="4.6" cy="11" rx="2.2" ry="2.8"/><ellipse cx="9" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="15" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="19.4" cy="11" rx="2.2" ry="2.8"/></svg> Keep the email or text with your card. Questions about it? Call or email us.</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.3"/><ellipse cx="4.6" cy="11" rx="2.2" ry="2.8"/><ellipse cx="9" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="15" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="19.4" cy="11" rx="2.2" ry="2.8"/></svg> Keep the email with your card. Questions about it? Call or email us.</li>
     </ul>
         <p style="margin-top:28px;"><a class="btn btn-outline" href="booking.html">Reserve a Visit</a></p>
       </div>
@@ -300,14 +300,7 @@
 
 <script>
 (function () {
-  var ENDPOINT = "";   // the checkout service address; empty until it is installed and approved
-  // Without our own checkout, Square's storefront is the one way to buy.
-  if (!ENDPOINT) {
-    document.querySelector(".gc-cols").style.display = "none";
-    var alt = document.querySelector(".gc-alt");
-    alt.style.textAlign = "center";
-    alt.innerHTML = '<a class="btn btn-primary" style="text-decoration:none;" href="https://app.squareup.com/gift/MLZNY37JXJTCT/order">Buy on Square</a>';
-  }
+  var ENDPOINT = "https://gift.sweetbeansgrooming.com";   // the checkout service; "/checkout" is added below
   var $ = function (id) { return document.getElementById(id); };
   var form = $("gc-form"), review = $("gc-review"), requestId = "";
   var FIELDS = ["recipient_name", "recipient_email", "sender_name", "message"];
