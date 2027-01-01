@@ -192,12 +192,13 @@
         <label><input type="radio" name="amount" value="custom"> Custom</label>
         </div>
         <label class="gc-field" id="gc-custom-row" style="margin-top:14px;" hidden>Custom amount in dollars ($10 to $500)
-          <input id="custom" inputmode="numeric" autocomplete="off" maxlength="3"></label>
+          <input id="custom" name="gift_amount_custom" type="text" inputmode="numeric" autocomplete="off" maxlength="3"></label>
       </fieldset>
-      <label class="gc-field">Recipient's name <input id="recipient_name" autocomplete="off" maxlength="60"></label>
-      <label class="gc-field">Recipient's email <input id="recipient_email" type="email" autocomplete="off" maxlength="120"></label>
-      <label class="gc-field">Your name <input id="sender_name" autocomplete="name" maxlength="60"></label>
-      <label class="gc-field">Message (optional, up to 200 characters, no links or phone numbers) <textarea id="message" rows="3" maxlength="200"></textarea></label>
+      <label class="gc-field">Recipient's name <input id="recipient_name" name="recipient_name" type="text" autocomplete="section-recipient name" maxlength="60"></label>
+      <label class="gc-field">Recipient's email <input id="recipient_email" name="recipient_email" type="email" autocomplete="section-recipient email" maxlength="120"></label>
+      <label class="gc-field">Your name <input id="sender_name" name="sender_name" type="text" autocomplete="section-purchaser name" maxlength="60"></label>
+      <div class="gc-field"><label for="message">Message</label> <span id="message-hint">(optional, up to 200 characters, no links or phone numbers)</span>
+        <textarea id="message" name="gift_message" autocomplete="off" aria-describedby="message-hint" rows="3" maxlength="200"></textarea></div>
       <p class="gc-error" id="gc-error" role="alert"></p>
       <p class="gc-note">Square emails your receipt to the address you enter at payment; we email the gift card to the recipient. Buying for yourself? Enter your own email as the recipient&rsquo;s.</p>
       <div class="gc-actions"><button type="submit" class="btn btn-primary">Review</button></div>
